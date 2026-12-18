@@ -1,0 +1,128 @@
+# Brief del sitio — {{BUSINESS_NAME}}
+
+> Leído por: keyword-fanout-map · arquitectura-web-seo · keyword-cannibalization-detector ·
+> interlinking-builder
+>
+> Todo lo marcado con ⚠️ verificar se infirió de la web y necesita que un humano lo
+> confirme. Todo lo marcado con ⚠️ FALTA DATO no se pudo determinar.
+>
+> Última actualización: {{LAST_UPDATED}}
+
+## Parte 1 — Negocio
+
+- **Nombre del negocio:** {{BUSINESS_NAME}}
+- **Dominio:** {{DOMAIN}}
+- **Industria / nicho:** {{INDUSTRY}}
+- **Qué vende de verdad (una frase):** {{WHAT_THEY_SELL}}
+- **Posicionamiento de precio:** {{PRICE_POSITIONING}}  <!-- económico / medio / premium -->
+
+### Servicios o productos
+
+<!-- Lista los que importan para SEO, del más importante al menos. -->
+1. {{SERVICE_1}}
+2. {{SERVICE_2}}
+3. {{SERVICE_3}}
+
+**Páginas de dinero** (las URLs que realmente generan ingresos, para que el
+enlazado interno las priorice):
+- {{MONEY_PAGE_1}}
+- {{MONEY_PAGE_2}}
+
+### Zona de servicio
+
+- **Ubicación(es) principal(es):** {{PRIMARY_LOCATION}}
+- **Ciudades / barrios / regiones que importan:** {{LOCATIONS_LIST}}
+
+### Datos de búsqueda (formato DataForSEO)
+
+> Estos dos son la viga maestra. Un valor equivocado devuelve volúmenes de búsqueda
+> equivocados en toda la cadena, sin ningún mensaje de error. Van en el formato
+> exacto de DataForSEO (código numérico de país + código de idioma de dos letras),
+> no en prosa.
+
+- **País (`location_code`):** {{SEARCH_LOCATION_CODE}}  <!-- código numérico de Google Ads, se determina por cliente. Ej: 2170 Colombia, 2484 México, 2724 España -->
+- **Idioma (`language_code`):** {{SEARCH_LANGUAGE_CODE}}  <!-- código de 2 letras: es, en, pt... -->
+- **Mercado en palabras (referencia humana):** {{SEARCH_MARKET_LABEL}}  <!-- p. ej. "México · Español" -->
+
+### Competidores
+
+1. {{COMPETITOR_1}}
+2. {{COMPETITOR_2}}
+3. {{COMPETITOR_3}}
+
+### Objetivos
+
+- **Objetivo principal:** {{PRIMARY_GOAL}}
+- **Cuánto vale un cliente, aproximado:** {{CUSTOMER_VALUE}}
+- **Qué NO va a hacer este negocio:** {{WILL_NOT_DO}}
+
+### Prueba y activos
+
+Solo cosas genuinamente ciertas y, ojalá, ya publicadas. Esto alimenta el contenido
+y las citaciones de IA, así que un dato inventado aquí contamina todo lo de abajo.
+
+- **Números reales que el negocio puede reclamar:** {{REAL_NUMBERS}}
+- **Casos de éxito / resultados que existen de verdad:** {{CASE_STUDIES}}
+- **Certificaciones, premios, asociaciones, membresías:** {{CERTIFICATIONS}}
+- **Años en el mercado / tamaño del equipo:** {{LONGEVITY}}
+
+### Identidad de autor (para bios y E-E-A-T)
+
+- **Quién firma como autor:** {{AUTHOR_NAME}}
+- **Sus credenciales, en una línea:** {{AUTHOR_CREDENTIALS}}
+- **URL de la página de autor:** {{AUTHOR_URL}}
+- **Perfiles para schema (sameAs: LinkedIn, etc.):** {{AUTHOR_PROFILES}}
+
+### Llamado a la acción
+
+- **CTA principal:** {{PRIMARY_CTA}}
+- **A dónde apunta:** {{CTA_URL}}
+- **Qué pasa después del clic:** {{CTA_OUTCOME}}
+- **Teléfono:** {{PHONE}}
+- **Dirección (exactamente como debe aparecer en todas partes):** {{ADDRESS}}
+
+## Parte 2 — Voz
+
+### Tono en tres palabras
+
+{{TONE_THREE_WORDS}}
+
+### El lector
+
+- **Quién lee:** {{READER_WHO}}
+- **Nivel de lectura:** {{READING_LEVEL}}  <!-- básico (primaria/secundaria) / medio (bachillerato, público general) / técnico (profesional del sector) -->
+- **Qué le da miedo:** {{READER_FEARS}}
+- **Qué haría que confíe en este negocio:** {{READER_TRUST}}
+
+### Qué decir / qué no decir
+
+<!-- La tabla de mayor valor de todo el archivo. Agrega filas sin miedo. -->
+
+| Siempre | Nunca |
+|---------|-------|
+| {{SAY_1}} | {{DONT_SAY_1}} |
+| {{SAY_2}} | {{DONT_SAY_2}} |
+| {{SAY_3}} | {{DONT_SAY_3}} |
+
+### Estilo de redacción
+
+- **Persona:** {{PERSON}}  <!-- p. ej. primera persona plural: "nosotros", "nuestro equipo" -->
+- **Contracciones y coloquialismos:** {{CONTRACTIONS}}
+- **Humor:** {{HUMOUR}}
+- **Largo de frase:** {{SENTENCE_LENGTH}}
+- **Algo estructural que siempre hacer o nunca hacer:** {{STYLE_RULES}}
+
+### Palabras en boca del propio negocio
+
+<!-- Cita frases reales del sitio o del dueño. El redactor las va a hacer eco. -->
+
+{{OWN_WORDS}}
+
+## Reglas de contenido innegociables
+
+Cosas que ningún skill puede hacer jamás en este sitio:
+
+- {{HARD_RULE_1}}
+- {{HARD_RULE_2}}
+- Nunca inventar estadísticas, resultados, reseñas ni credenciales.
+- Nunca citar una fuente que no se haya traído y confirmado en esa misma corrida.

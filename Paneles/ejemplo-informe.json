@@ -1,0 +1,277 @@
+{
+ "meta": {
+  "titulo": "EJEMPLO — datos inventados para ver el diseño",
+  "dominio": "www.ejemplo.com",
+  "cliente": "Empresa de ejemplo S.A.S.",
+  "mercado": "Colombia · español",
+  "fecha": "2026-12-17",
+  "auditor": "Nombre del auditor"
+ },
+ "resumen": {
+  "texto": [
+   "Este es un informe de EJEMPLO con datos inventados. Sirve para ver cómo se presenta una auditoría real.",
+   "El hallazgo principal: un bot de búsqueda de IA está bloqueado por el firewall, y no existen páginas de comparación frente a los competidores reales."
+  ],
+  "kpis": [
+   {
+    "etiqueta": "Bots de búsqueda con IA",
+    "valor": "1 bloqueado",
+    "estado": "critico"
+   },
+   {
+    "etiqueta": "Money pages indexadas",
+    "valor": "9 de 11",
+    "estado": "atencion"
+   },
+   {
+    "etiqueta": "Mención en ChatGPT (media)",
+    "valor": "34%",
+    "estado": "atencion"
+   },
+   {
+    "etiqueta": "Errores de servidor",
+    "valor": "0",
+    "estado": "ok"
+   }
+  ],
+  "acciones_top": [
+   "Permitir Claude-SearchBot en el firewall de Cloudflare.",
+   "Hacer indexables las páginas de precios y de integraciones.",
+   "Crear una página de comparación honesta frente a cada competidor real."
+  ]
+ },
+ "plan": [
+  {
+   "bloque": "Acceso",
+   "acciones": [
+    {
+     "que": "Permitir Claude-SearchBot en Cloudflare (AI Crawl Control).",
+     "donde": [
+      "https://www.ejemplo.com/"
+     ],
+     "por_que": "El firewall devuelve 403 a Claude-SearchBot: Claude no puede leer el sitio cuando busca.",
+     "evidencia": "Logs del servidor: 42 visitas auténticas de Claude-SearchBot, todas con 403.",
+     "quien": "Desarrollador / quien administra Cloudflare",
+     "esfuerzo": "Bajo",
+     "estado": "critico"
+    },
+    {
+     "que": "Quitar el noindex de la página de precios.",
+     "donde": [
+      "https://www.ejemplo.com/precios"
+     ],
+     "por_que": "Una página no indexada no puede posicionar ni ser citada por la IA.",
+     "evidencia": "Search Console: 'Excluida por la etiqueta noindex'.",
+     "quien": "Desarrollador",
+     "esfuerzo": "Bajo",
+     "estado": "critico"
+    }
+   ]
+  },
+  {
+   "bloque": "Money pages",
+   "acciones": [
+    {
+     "que": "Crear una página de comparación frente a cada competidor real (3 páginas).",
+     "por_que": "Cuando el comprador busca 'marca vs. competidor', hoy responde otro sitio.",
+     "evidencia": "Fase 1: 0 de 3 comparativas existen.",
+     "quien": "Contenido",
+     "esfuerzo": "Medio",
+     "estado": "atencion"
+    }
+   ]
+  },
+  {
+   "bloque": "Enfoque y confianza",
+   "acciones": [
+    {
+     "que": "Añadir LinkedIn, YouTube y el directorio del sector al sameAs del schema Organization.",
+     "donde": [
+      "https://www.ejemplo.com/"
+     ],
+     "quien": "Desarrollador",
+     "esfuerzo": "Bajo",
+     "estado": "atencion"
+    }
+   ]
+  },
+  {
+   "bloque": "Contenido de apoyo",
+   "descripcion": "Un clúster a la vez, empezando por el más cercano a los ingresos.",
+   "acciones": []
+  }
+ ],
+ "visibilidad_ia": {
+  "motores": [
+   "ChatGPT",
+   "Claude",
+   "Gemini"
+  ],
+  "corridas": 20,
+  "nota": "ChatGPT y Gemini: respuestas reales buscando en la web. Claude: consulta al modelo (no hay herramienta para su interfaz de búsqueda).",
+  "prompts": [
+   {
+    "prompt": "mejor proveedor de [producto] en Colombia",
+    "tasas": {
+     "ChatGPT": 0.85,
+     "Claude": 0.6,
+     "Gemini": 0.7
+    }
+   },
+   {
+    "prompt": "alternativas a [competidor principal]",
+    "tasas": {
+     "ChatGPT": 0.0,
+     "Claude": 0.05,
+     "Gemini": 0.1
+    }
+   },
+   {
+    "prompt": "cuánto cuesta [producto]",
+    "tasas": {
+     "ChatGPT": 0.2,
+     "Claude": 0.15,
+     "Gemini": null
+    }
+   }
+  ],
+  "totales": {
+   "ChatGPT": 0.35,
+   "Claude": 0.27,
+   "Gemini": 0.4
+  },
+  "memoria": {
+   "ChatGPT": {
+    "reconoce": 14,
+    "confunde": 4,
+    "no_identifica": 2
+   },
+   "Claude": {
+    "reconoce": 9,
+    "confunde": 3,
+    "no_identifica": 8
+   },
+   "Gemini": {
+    "reconoce": 16,
+    "confunde": 2,
+    "no_identifica": 2
+   }
+  },
+  "tablas": [
+   {
+    "titulo": "Dominios más citados por la IA en estos prompts",
+    "columnas": [
+     "Dominio",
+     "Citas",
+     "¿Es del cliente?"
+    ],
+    "columnas_numericas": [
+     "Citas"
+    ],
+    "filas": [
+     [
+      "competidor-a.com",
+      31,
+      "No"
+     ],
+     [
+      "directorio-sector.com",
+      18,
+      "No"
+     ],
+     [
+      "www.ejemplo.com",
+      9,
+      {
+       "estado": "ok",
+       "texto": "Sí"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "fases": [
+  {
+   "numero": 2,
+   "titulo": "Acceso",
+   "veredicto": "critico",
+   "resumen": "Google y Bing llegan sin problemas. Un bot de búsqueda de IA está bloqueado.",
+   "hallazgos": [
+    {
+     "titulo": "Claude-SearchBot recibe 403",
+     "estado": "critico",
+     "detalle": "El robots.txt lo permite, pero el firewall lo bloquea.",
+     "evidencia": "Logs del servidor, 1 al 15 de diciembre de 2026."
+    },
+    {
+     "titulo": "Los precios son visibles sin JavaScript",
+     "estado": "ok",
+     "evidencia": "Decodo: misma información con y sin renderizar."
+    }
+   ],
+   "tablas": [
+    {
+     "titulo": "Bots en los logs",
+     "columnas": [
+      "Bot",
+      "Tipo",
+      "Visitas auténticas",
+      "Veredicto"
+     ],
+     "columnas_numericas": [
+      "Visitas auténticas"
+     ],
+     "filas": [
+      [
+       "OAI-SearchBot",
+       "búsqueda",
+       120,
+       {
+        "estado": "ok",
+        "texto": "Llega y recibe la página"
+       }
+      ],
+      [
+       "Claude-SearchBot",
+       "búsqueda",
+       42,
+       {
+        "estado": "critico",
+        "texto": "Bloqueado"
+       }
+      ],
+      [
+       "Googlebot",
+       "búsqueda",
+       2310,
+       {
+        "estado": "ok",
+        "texto": "Llega y recibe la página"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titulo": "Enfoque",
+   "veredicto": "sin_datos",
+   "resumen": "Fase opcional no realizada: requiere instalar sentence-transformers y scikit-learn."
+  }
+ ],
+ "sin_datos": [
+  {
+   "que": "Configuración de IA generativa en Search Console",
+   "por_que": "La API no expone ese ajuste",
+   "acceso_necesario": "Que el dueño lo revise en Search Console → Configuración"
+  }
+ ],
+ "anexo": [
+  {
+   "titulo": "Avisos de Lighthouse no prioritarios",
+   "texto": "12 imágenes sin texto alternativo en el blog; no afectan a las money pages."
+  }
+ ]
+}

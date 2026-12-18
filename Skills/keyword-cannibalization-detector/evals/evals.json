@@ -1,0 +1,79 @@
+{
+  "skill_name": "keyword-cannibalization-detector",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "¿Puedes revisar si hay canibalización de keywords en mi sitio allbirds.com? Quiero saber si alguna de mis páginas compite con otra. Keywords a revisar: wool runners, wool sneakers, running shoes, tree runners, how to wash wool shoes, are wool shoes good for running, mens shoes, sustainable sneakers. Ubicación United States, idioma English.",
+      "expected_output": "Trae la SERP de cada keyword (profundidad 100), encuentra todas las URLs de allbirds.com por keyword, clasifica la intención de la keyword y los tipos de página, y produce un PDF + CSV. Los términos comerciales en los que dos páginas comerciales posicionan cerca deben marcarse como 'candidato fuerte' (strong candidate) con una solución de consolidar/301; una página de producto + un blog muy separados en un término informativo deben ser 'solapamiento inofensivo' (harmless overlap) con 'sin acción'. La prioridad pone primero los conflictos comerciales de alto volumen.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Llama a serp_organic_live_advanced una vez por keyword con depth 100 y la ubicación/idioma indicados"
+        },
+        {
+          "text": "Solo se enriquecen (intención/volumen/tipo de página) las keywords con 2+ URLs del mismo dominio; las keywords con una sola URL se marcan como limpias y se omiten"
+        },
+        {
+          "text": "Los veredictos combinan la cercanía de posiciones CON la intención de la keyword y el tipo de página, nunca solo la posición"
+        },
+        {
+          "text": "Al menos un caso de producto + blog posicionando muy separados en un término no comercial NO se marca como canibalización (etiquetado como solapamiento inofensivo / sin acción)"
+        },
+        {
+          "text": "Produce tanto un informe PDF como una lista de trabajo en CSV; el CSV tiene una fila por keyword candidata con posiciones, tipos de página, brecha, veredicto, motivo y una solución concreta recomendada"
+        },
+        {
+          "text": "El orden de prioridad pone arriba los conflictos comerciales, de alto volumen y con posiciones cercanas"
+        },
+        {
+          "text": "Cada caso señalado incluye un motivo en lenguaje claro ligado a sus posiciones, intención y tipos de página reales"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "auditoría de canibalización para shop.example.co.uk; mi lista de keywords está en un archivo: keywords.txt. usa United Kingdom / English. Me importan sobre todo los términos comerciales, quiero saber qué páginas fusionar.",
+      "expected_output": "Lee las keywords de keywords.txt, ejecuta la detección completa y devuelve una lista de trabajo priorizada. Para keywords comerciales con dos páginas de posición cercana, recomienda consolidar/fusionar + 301 nombrando las URLs concretas más débil y más fuerte. Confirma el alcance y el coste esperado de la API antes de hacer llamadas.",
+      "files": [
+        "keywords.txt"
+      ],
+      "assertions": [
+        {
+          "text": "Lee y deduplica las keywords del archivo proporcionado"
+        },
+        {
+          "text": "Muestra una confirmación de alcance/gasto con el número esperado de peticiones a la API y espera la aprobación antes de cualquier llamada"
+        },
+        {
+          "text": "Las parejas comerciales con posiciones cercanas reciben una recomendación de fusionar + 301 que nombra la URL más fuerte y la más débil"
+        },
+        {
+          "text": "Usa location_name 'United Kingdom' y language_code 'en' en las llamadas de SERP y de volumen"
+        },
+        {
+          "text": "El CSV de salida está ordenado por prioridad, con los conflictos comerciales más costosos primero"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Creo que dos de mis artículos del blog se están peleando en Google. El dominio es myfitnessblog.com y las keywords son: best protein powder, protein powder for weight loss, how much protein per day, creatine vs protein. English, United States. ¿De verdad se están canibalizando o me lo estoy imaginando?",
+      "expected_output": "Ejecuta la detección y da un veredicto honesto. Para dos artículos informativos que posicionan alto y muy juntos en un término informativo, marca 'candidato fuerte' (strong candidate) y recomienda diferenciar los enfoques o fusionarlos en una sola guía + 301. Para artículos informativos muy separados o que atienden intenciones distintas, dice claramente que NO es canibalización. No señala de más.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Distingue la canibalización real entre blogs (alto y muy juntos) del co-posicionamiento inofensivo (muy separados / subintenciones distintas)"
+        },
+        {
+          "text": "Para un conflicto informativo real, recomienda diferenciar los artículos o consolidarlos en una sola guía + 301, no un genérico 'añadir keywords'"
+        },
+        {
+          "text": "Da un veredicto claro tipo sí/no por keyword en lenguaje claro, en lugar de solo posiciones crudas"
+        },
+        {
+          "text": "No señala una keyword en la que solo posiciona una URL de myfitnessblog.com"
+        }
+      ]
+    }
+  ]
+}

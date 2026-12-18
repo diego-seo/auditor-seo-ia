@@ -1,0 +1,4 @@
+*.ttf binary
+*.pdf binary
+*.png binary
+* text=auto

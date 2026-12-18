@@ -1,0 +1,25 @@
+# Proyectos de clientes: nunca se suben (solo la plantilla)
+Proyectos/*
+!Proyectos/_plantilla/
+!Proyectos/_plantilla/**
+
+# Logs de servidor (contienen IP de visitantes)
+*.log
+*.log.gz
+
+# Claves y configuración local
+.env
+.env.*
+*.key
+.claude/settings.local.json
+
+# Cuaderno del agente: se llena en cada equipo y no se publica
+Memoria/*
+!Memoria/LEEME.md
+
+# Python y sistema
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,133 @@
+/* Estilos del informe de auditoría. Diseño neutro, sin marca.
+   Colores de estado convencionales: verde = correcto/mejora, rojo = bloqueante/empeora,
+   ámbar = atención, gris = sin datos. El estado nunca va solo por color: siempre con icono y texto. */
+
+:root {
+  --pagina: #f9f9f9;
+  --superficie: #ffffff;
+  --tinta: #191919;
+  --tinta-2: #555555;
+  --linea: #e3e3e3;
+  --acento: #257de0;            /* azul neutro para barras de magnitud */
+  --acento-suave: #cce3fd;
+  --ok: #0aac23;
+  --ok-texto: #006c10;
+  --atencion: #fbb315;
+  --atencion-texto: #8a5a00;
+  --critico: #dc3c3d;
+  --critico-texto: #b02a2b;
+  --sin-datos: #8c8c8c;
+  --radio: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pagina);
+  color: var(--tinta);
+  font: 15px/1.55 "Fuente del informe", Arial, Helvetica, sans-serif;
+}
+
+.documento { max-width: 980px; margin: 0 auto; padding: 40px 32px 64px; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 30px; }
+h2 { font-size: 22px; margin-top: 1.6em; padding-bottom: 6px; border-bottom: 2px solid var(--tinta); }
+h3 { font-size: 17px; margin-top: 1.2em; }
+p { margin: 0 0 .8em; }
+a { color: #1b64be; word-break: break-word; }
+.secundario { color: var(--tinta-2); }
+.pequeno { font-size: 13px; }
+
+/* Portada */
+.portada { padding: 24px 0 8px; border-bottom: 1px solid var(--linea); margin-bottom: 24px; }
+.portada .etiqueta { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--tinta-2); }
+.portada dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0 0; }
+.portada dt { color: var(--tinta-2); }
+.portada dd { margin: 0; font-weight: 600; }
+
+/* Tarjetas */
+.tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px 20px; margin: 12px 0; }
+
+/* Indicadores (KPI) */
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 18px 0 8px; }
+.kpi { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px 22px 20px; border-top: 4px solid var(--sin-datos); display: flex; flex-direction: column; gap: 6px; break-inside: avoid; }
+.kpi-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.kpi .etiqueta { color: var(--tinta-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.kpi .valor { font-size: 34px; font-weight: 700; line-height: 1.1; display: block; margin-top: 4px; }
+.kpi .valores { display: flex; gap: 28px; margin-top: 4px; }
+.kpi .valores .valor { font-size: 28px; margin-top: 0; }
+.kpi .sub { color: var(--tinta-2); font-size: 12px; display: block; margin-top: 2px; }
+.kpi .detalle { color: var(--tinta-2); font-size: 13px; line-height: 1.4; }
+.kpi.ok { border-top-color: var(--ok); }
+.kpi.atencion { border-top-color: var(--atencion); }
+.kpi.critico { border-top-color: var(--critico); }
+
+/* Estado: icono + texto, nunca solo color */
+.estado { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; padding: 2px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid currentColor; }
+.estado.ok { color: var(--ok-texto); background: #e8f7ea; }
+.estado.atencion { color: var(--atencion-texto); background: #fff5dc; }
+.estado.critico { color: var(--critico-texto); background: #fdeaea; }
+.estado.sin_datos { color: #555; background: #f0f0f0; }
+
+/* Plan */
+.bloque { margin: 18px 0 6px; }
+.bloque-titulo + .accion, .bloque-titulo + p { break-before: avoid; }
+.bloque-titulo { display: flex; align-items: baseline; gap: 10px; }
+.bloque-titulo .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+.accion { background: var(--superficie); border: 1px solid var(--linea); border-left: 4px solid var(--sin-datos); border-radius: var(--radio); padding: 12px 16px; margin: 8px 0; break-inside: avoid; }
+.accion.critico { border-left-color: var(--critico); }
+.accion.atencion { border-left-color: var(--atencion); }
+.accion.ok { border-left-color: var(--ok); }
+.accion .que { font-weight: 600; margin-bottom: 4px; }
+.accion .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--tinta-2); margin-top: 6px; }
+.accion ul { margin: 4px 0 0 18px; padding: 0; font-size: 13px; }
+
+/* Fases */
+.fase-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hallazgo { border-top: 1px solid var(--linea); padding: 12px 0; break-inside: avoid; }
+.hallazgo:first-of-type { border-top: 0; }
+.hallazgo .titulo { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-weight: 600; }
+.evidencia { font-size: 13px; color: var(--tinta-2); margin-top: 4px; }
+.captura { max-width: 100%; border: 1px solid var(--linea); border-radius: 6px; margin-top: 8px; }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 12px; background: var(--superficie); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-weight: 600; color: var(--tinta-2); border-bottom: 2px solid #cfcfcf; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding: 4px 0 6px; }
+
+/* Barras de visibilidad en IA (magnitud: un solo tono) */
+.barra { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.barra .pista { flex: 1; height: 10px; background: #efefef; border-radius: 0 4px 4px 0; overflow: hidden; }
+.barra .relleno { height: 100%; background: var(--acento); border-radius: 0 4px 4px 0; }
+.barra .cifra { width: 42px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.barra.cero .cifra { color: var(--critico-texto); }
+
+/* Barra apilada de memoria (reconoce / confunde / no identifica) */
+.apilada { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--superficie); }
+.apilada span { display: block; height: 100%; }
+.apilada .s-ok { background: var(--ok); }
+.apilada .s-atencion { background: var(--atencion); }
+.apilada .s-critico { background: var(--critico); }
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--tinta-2); margin: 6px 0; }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* Pie */
+.pie { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--linea); font-size: 12.5px; color: var(--tinta-2); }
+
+/* Impresión / PDF */
+@page { size: A4; margin: 16mm 14mm; }
+@media print {
+  body { background: #fff; font-size: 12.5px; }
+  .documento { max-width: none; padding: 0; }
+  .tarjeta, .kpi, .accion, table { box-shadow: none; }
+  h2, h3, .bloque-titulo, .fase-cabecera { break-after: avoid; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .salto { break-before: page; }
+  .junto, table.corta { break-inside: avoid; }
+  a { color: var(--tinta); text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

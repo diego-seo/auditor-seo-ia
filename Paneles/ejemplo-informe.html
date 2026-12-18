@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Auditoría SEO e IA — www.ejemplo.com</title><style>/* Estilos del informe de auditoría. Diseño neutro, sin marca.
+   Colores de estado convencionales: verde = correcto/mejora, rojo = bloqueante/empeora,
+   ámbar = atención, gris = sin datos. El estado nunca va solo por color: siempre con icono y texto. */
+
+:root {
+  --pagina: #f9f9f9;
+  --superficie: #ffffff;
+  --tinta: #191919;
+  --tinta-2: #555555;
+  --linea: #e3e3e3;
+  --acento: #257de0;            /* azul neutro para barras de magnitud */
+  --acento-suave: #cce3fd;
+  --ok: #0aac23;
+  --ok-texto: #006c10;
+  --atencion: #fbb315;
+  --atencion-texto: #8a5a00;
+  --critico: #dc3c3d;
+  --critico-texto: #b02a2b;
+  --sin-datos: #8c8c8c;
+  --radio: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pagina);
+  color: var(--tinta);
+  font: 15px/1.55 "Fuente del informe", Arial, Helvetica, sans-serif;
+}
+
+.documento { max-width: 980px; margin: 0 auto; padding: 40px 32px 64px; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 30px; }
+h2 { font-size: 22px; margin-top: 1.6em; padding-bottom: 6px; border-bottom: 2px solid var(--tinta); }
+h3 { font-size: 17px; margin-top: 1.2em; }
+p { margin: 0 0 .8em; }
+a { color: #1b64be; word-break: break-word; }
+.secundario { color: var(--tinta-2); }
+.pequeno { font-size: 13px; }
+
+/* Portada */
+.portada { padding: 24px 0 8px; border-bottom: 1px solid var(--linea); margin-bottom: 24px; }
+.portada .etiqueta { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--tinta-2); }
+.portada dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0 0; }
+.portada dt { color: var(--tinta-2); }
+.portada dd { margin: 0; font-weight: 600; }
+
+/* Tarjetas */
+.tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px 20px; margin: 12px 0; }
+
+/* Indicadores (KPI) */
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 18px 0 8px; }
+.kpi { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px 22px 20px; border-top: 4px solid var(--sin-datos); display: flex; flex-direction: column; gap: 6px; break-inside: avoid; }
+.kpi-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.kpi .etiqueta { color: var(--tinta-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.kpi .valor { font-size: 34px; font-weight: 700; line-height: 1.1; display: block; margin-top: 4px; }
+.kpi .valores { display: flex; gap: 28px; margin-top: 4px; }
+.kpi .valores .valor { font-size: 28px; margin-top: 0; }
+.kpi .sub { color: var(--tinta-2); font-size: 12px; display: block; margin-top: 2px; }
+.kpi .detalle { color: var(--tinta-2); font-size: 13px; line-height: 1.4; }
+.kpi.ok { border-top-color: var(--ok); }
+.kpi.atencion { border-top-color: var(--atencion); }
+.kpi.critico { border-top-color: var(--critico); }
+
+/* Estado: icono + texto, nunca solo color */
+.estado { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; padding: 2px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid currentColor; }
+.estado.ok { color: var(--ok-texto); background: #e8f7ea; }
+.estado.atencion { color: var(--atencion-texto); background: #fff5dc; }
+.estado.critico { color: var(--critico-texto); background: #fdeaea; }
+.estado.sin_datos { color: #555; background: #f0f0f0; }
+
+/* Plan */
+.bloque { margin: 18px 0 6px; }
+.bloque-titulo + .accion, .bloque-titulo + p { break-before: avoid; }
+.bloque-titulo { display: flex; align-items: baseline; gap: 10px; }
+.bloque-titulo .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+.accion { background: var(--superficie); border: 1px solid var(--linea); border-left: 4px solid var(--sin-datos); border-radius: var(--radio); padding: 12px 16px; margin: 8px 0; break-inside: avoid; }
+.accion.critico { border-left-color: var(--critico); }
+.accion.atencion { border-left-color: var(--atencion); }
+.accion.ok { border-left-color: var(--ok); }
+.accion .que { font-weight: 600; margin-bottom: 4px; }
+.accion .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--tinta-2); margin-top: 6px; }
+.accion ul { margin: 4px 0 0 18px; padding: 0; font-size: 13px; }
+
+/* Fases */
+.fase-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hallazgo { border-top: 1px solid var(--linea); padding: 12px 0; break-inside: avoid; }
+.hallazgo:first-of-type { border-top: 0; }
+.hallazgo .titulo { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-weight: 600; }
+.evidencia { font-size: 13px; color: var(--tinta-2); margin-top: 4px; }
+.captura { max-width: 100%; border: 1px solid var(--linea); border-radius: 6px; margin-top: 8px; }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 12px; background: var(--superficie); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-weight: 600; color: var(--tinta-2); border-bottom: 2px solid #cfcfcf; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding: 4px 0 6px; }
+
+/* Barras de visibilidad en IA (magnitud: un solo tono) */
+.barra { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.barra .pista { flex: 1; height: 10px; background: #efefef; border-radius: 0 4px 4px 0; overflow: hidden; }
+.barra .relleno { height: 100%; background: var(--acento); border-radius: 0 4px 4px 0; }
+.barra .cifra { width: 42px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.barra.cero .cifra { color: var(--critico-texto); }
+
+/* Barra apilada de memoria (reconoce / confunde / no identifica) */
+.apilada { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--superficie); }
+.apilada span { display: block; height: 100%; }
+.apilada .s-ok { background: var(--ok); }
+.apilada .s-atencion { background: var(--atencion); }
+.apilada .s-critico { background: var(--critico); }
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--tinta-2); margin: 6px 0; }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* Pie */
+.pie { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--linea); font-size: 12.5px; color: var(--tinta-2); }
+
+/* Impresión / PDF */
+@page { size: A4; margin: 16mm 14mm; }
+@media print {
+  body { background: #fff; font-size: 12.5px; }
+  .documento { max-width: none; padding: 0; }
+  .tarjeta, .kpi, .accion, table { box-shadow: none; }
+  h2, h3, .bloque-titulo, .fase-cabecera { break-after: avoid; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .salto { break-before: page; }
+  .junto, table.corta { break-inside: avoid; }
+  a { color: var(--tinta); text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style></head><body><main class="documento"><header class="portada"><div class="etiqueta">Auditoría SEO y de visibilidad en IA</div><h1>EJEMPLO — datos inventados para ver el diseño</h1><dl><dt>Sitio</dt><dd>www.ejemplo.com</dd><dt>Cliente</dt><dd>Empresa de ejemplo S.A.S.</dd><dt>Mercado</dt><dd>Colombia · español</dd><dt>Fecha de la auditoría</dt><dd>2026-12-17</dd><dt>Elaborado por</dt><dd>Nombre del auditor</dd></dl></header><section><h2>Resumen ejecutivo</h2><p>Este es un informe de EJEMPLO con datos inventados. Sirve para ver cómo se presenta una auditoría real.</p><p>El hallazgo principal: un bot de búsqueda de IA está bloqueado por el firewall, y no existen páginas de comparación frente a los competidores reales.</p><div class="kpis"><div class="kpi critico"><div class="kpi-cabecera"><span class="etiqueta">Bots de búsqueda con IA</span><span class="estado critico"><span aria-hidden="true">✖</span>Bloqueante</span></div><span class="valor">1 bloqueado</span></div><div class="kpi atencion"><div class="kpi-cabecera"><span class="etiqueta">Money pages indexadas</span><span class="estado atencion"><span aria-hidden="true">⚠</span>Atención</span></div><span class="valor">9 de 11</span></div><div class="kpi atencion"><div class="kpi-cabecera"><span class="etiqueta">Mención en ChatGPT (media)</span><span class="estado atencion"><span aria-hidden="true">⚠</span>Atención</span></div><span class="valor">34%</span></div><div class="kpi ok"><div class="kpi-cabecera"><span class="etiqueta">Errores de servidor</span><span class="estado ok"><span aria-hidden="true">✔</span>Correcto</span></div><span class="valor">0</span></div></div><div class="junto"><h3>Las acciones más importantes</h3><ol><li>Permitir Claude-SearchBot en el firewall de Cloudflare.</li><li>Hacer indexables las páginas de precios y de integraciones.</li><li>Crear una página de comparación honesta frente a cada competidor real.</li></ol></div></section><section><div class="bloque"><div class="junto"><h2>Plan de mejoras priorizado</h2><p class="secundario">Se ejecuta de arriba abajo: primero que Google y la IA puedan llegar a las páginas, después las money pages, luego enfoque y confianza y, al final, el contenido de apoyo.</p><div class="bloque-titulo"><span class="num">1</span><h3>Acceso</h3></div><div class="accion critico"><div class="que">Permitir Claude-SearchBot en Cloudflare (AI Crawl Control).</div><div>El firewall devuelve 403 a Claude-SearchBot: Claude no puede leer el sitio cuando busca.</div><ul><li><a href="https://www.ejemplo.com/">https://www.ejemplo.com/</a></li></ul><div class="evidencia"><b>Evidencia:</b> Logs del servidor: 42 visitas auténticas de Claude-SearchBot, todas con 403.</div><div class="meta"><span class="estado critico"><span aria-hidden="true">✖</span>Bloqueante</span><span><b>Quién:</b> Desarrollador / quien administra Cloudflare</span><span><b>Esfuerzo:</b> Bajo</span></div></div></div><div class="accion critico"><div class="que">Quitar el noindex de la página de precios.</div><div>Una página no indexada no puede posicionar ni ser citada por la IA.</div><ul><li><a href="https://www.ejemplo.com/precios">https://www.ejemplo.com/precios</a></li></ul><div class="evidencia"><b>Evidencia:</b> Search Console: &#x27;Excluida por la etiqueta noindex&#x27;.</div><div class="meta"><span class="estado critico"><span aria-hidden="true">✖</span>Bloqueante</span><span><b>Quién:</b> Desarrollador</span><span><b>Esfuerzo:</b> Bajo</span></div></div></div><div class="bloque"><div class="junto"><div class="bloque-titulo"><span class="num">2</span><h3>Money pages</h3></div><div class="accion atencion"><div class="que">Crear una página de comparación frente a cada competidor real (3 páginas).</div><div>Cuando el comprador busca &#x27;marca vs. competidor&#x27;, hoy responde otro sitio.</div><div class="evidencia"><b>Evidencia:</b> Fase 1: 0 de 3 comparativas existen.</div><div class="meta"><span class="estado atencion"><span aria-hidden="true">⚠</span>Atención</span><span><b>Quién:</b> Contenido</span><span><b>Esfuerzo:</b> Medio</span></div></div></div></div><div class="bloque"><div class="junto"><div class="bloque-titulo"><span class="num">3</span><h3>Enfoque y confianza</h3></div><div class="accion atencion"><div class="que">Añadir LinkedIn, YouTube y el directorio del sector al sameAs del schema Organization.</div><ul><li><a href="https://www.ejemplo.com/">https://www.ejemplo.com/</a></li></ul><div class="meta"><span class="estado atencion"><span aria-hidden="true">⚠</span>Atención</span><span><b>Quién:</b> Desarrollador</span><span><b>Esfuerzo:</b> Bajo</span></div></div></div></div><div class="bloque"><div class="junto"><div class="bloque-titulo"><span class="num">4</span><h3>Contenido de apoyo</h3></div><p class="secundario">Un clúster a la vez, empezando por el más cercano a los ingresos.</p><p class="secundario pequeno">Sin acciones en este bloque.</p></div></div></section><section class="salto"><h2>Visibilidad en IA</h2><p class="secundario">ChatGPT y Gemini: respuestas reales buscando en la web. Claude: consulta al modelo (no hay herramienta para su interfaz de búsqueda).</p><h3>Tasa de mención por prompt</h3><p class="secundario pequeno">Porcentaje de las 20 corridas de cada prompt en que la IA nombra la marca. El valor está en el desglose: dónde aparece y dónde no.</p><table><thead><tr><th>Prompt</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th></tr></thead><tbody><tr><td>mejor proveedor de [producto] en Colombia</td><td><div class="barra" title="85% de las corridas"><div class="pista"><div class="relleno" style="width:85.0%"></div></div><span class="cifra">85%</span></div></td><td><div class="barra" title="60% de las corridas"><div class="pista"><div class="relleno" style="width:60.0%"></div></div><span class="cifra">60%</span></div></td><td><div class="barra" title="70% de las corridas"><div class="pista"><div class="relleno" style="width:70.0%"></div></div><span class="cifra">70%</span></div></td></tr><tr><td>alternativas a [competidor principal]</td><td><div class="barra cero" title="0% de las corridas"><div class="pista"><div class="relleno" style="width:0.0%"></div></div><span class="cifra">0%</span></div></td><td><div class="barra" title="5% de las corridas"><div class="pista"><div class="relleno" style="width:5.0%"></div></div><span class="cifra">5%</span></div></td><td><div class="barra" title="10% de las corridas"><div class="pista"><div class="relleno" style="width:10.0%"></div></div><span class="cifra">10%</span></div></td></tr><tr><td>cuánto cuesta [producto]</td><td><div class="barra" title="20% de las corridas"><div class="pista"><div class="relleno" style="width:20.0%"></div></div><span class="cifra">20%</span></div></td><td><div class="barra" title="15% de las corridas"><div class="pista"><div class="relleno" style="width:15.0%"></div></div><span class="cifra">15%</span></div></td><td><span class="secundario pequeno">sin datos</span></td></tr><tr><td><b>Media</b></td><td><div class="barra" title="35% de las corridas"><div class="pista"><div class="relleno" style="width:35.0%"></div></div><span class="cifra">35%</span></div></td><td><div class="barra" title="27% de las corridas"><div class="pista"><div class="relleno" style="width:27.0%"></div></div><span class="cifra">27%</span></div></td><td><div class="barra" title="40% de las corridas"><div class="pista"><div class="relleno" style="width:40.0%"></div></div><span class="cifra">40%</span></div></td></tr></tbody></table><h3>¿La IA conoce la marca de memoria?</h3><p class="secundario pequeno">Preguntando al modelo sin búsqueda web.</p><div class="leyenda"><span><i style="background:var(--ok)"></i>La reconoce bien</span><span><i style="background:var(--atencion)"></i>La confunde</span><span><i style="background:var(--critico)"></i>No la identifica</span></div><table><thead><tr><th>Modelo</th><th style="width:45%">Reparto</th><th class="num">Reconoce</th><th class="num">Confunde</th><th class="num">No identifica</th></tr></thead><tbody><tr><td>ChatGPT</td><td><div class='apilada'><span class="s-ok" style="width:70.0%" title="14 de 20"></span><span class="s-atencion" style="width:20.0%" title="4 de 20"></span><span class="s-critico" style="width:10.0%" title="2 de 20"></span></div></td><td class="num">14</td><td class="num">4</td><td class="num">2</td></tr><tr><td>Claude</td><td><div class='apilada'><span class="s-ok" style="width:45.0%" title="9 de 20"></span><span class="s-atencion" style="width:15.0%" title="3 de 20"></span><span class="s-critico" style="width:40.0%" title="8 de 20"></span></div></td><td class="num">9</td><td class="num">3</td><td class="num">8</td></tr><tr><td>Gemini</td><td><div class='apilada'><span class="s-ok" style="width:80.0%" title="16 de 20"></span><span class="s-atencion" style="width:10.0%" title="2 de 20"></span><span class="s-critico" style="width:10.0%" title="2 de 20"></span></div></td><td class="num">16</td><td class="num">2</td><td class="num">2</td></tr></tbody></table><table class="corta"><caption>Dominios más citados por la IA en estos prompts</caption><thead><tr><th>Dominio</th><th class="num">Citas</th><th>¿Es del cliente?</th></tr></thead><tbody><tr><td>competidor-a.com</td><td class="num">31</td><td>No</td></tr><tr><td>directorio-sector.com</td><td class="num">18</td><td>No</td></tr><tr><td>www.ejemplo.com</td><td class="num">9</td><td><span class="estado ok"><span aria-hidden="true">✔</span>Sí</span></td></tr></tbody></table></section><section class="salto"><h2>Detalle por fase</h2><div class="tarjeta"><div class="fase-cabecera"><h3>2. Acceso</h3><span class="estado critico"><span aria-hidden="true">✖</span>Bloqueante</span></div><p>Google y Bing llegan sin problemas. Un bot de búsqueda de IA está bloqueado.</p><div class="hallazgo"><div class="titulo"><span class="estado critico"><span aria-hidden="true">✖</span>Bloqueante</span>Claude-SearchBot recibe 403</div><p>El robots.txt lo permite, pero el firewall lo bloquea.</p><div class="evidencia"><b>Evidencia:</b> Logs del servidor, 1 al 15 de diciembre de 2026.</div></div><div class="hallazgo"><div class="titulo"><span class="estado ok"><span aria-hidden="true">✔</span>Correcto</span>Los precios son visibles sin JavaScript</div><div class="evidencia"><b>Evidencia:</b> Decodo: misma información con y sin renderizar.</div></div><table class="corta"><caption>Bots en los logs</caption><thead><tr><th>Bot</th><th>Tipo</th><th class="num">Visitas auténticas</th><th>Veredicto</th></tr></thead><tbody><tr><td>OAI-SearchBot</td><td>búsqueda</td><td class="num">120</td><td><span class="estado ok"><span aria-hidden="true">✔</span>Llega y recibe la página</span></td></tr><tr><td>Claude-SearchBot</td><td>búsqueda</td><td class="num">42</td><td><span class="estado critico"><span aria-hidden="true">✖</span>Bloqueado</span></td></tr><tr><td>Googlebot</td><td>búsqueda</td><td class="num">2310</td><td><span class="estado ok"><span aria-hidden="true">✔</span>Llega y recibe la página</span></td></tr></tbody></table></div><div class="tarjeta"><div class="fase-cabecera"><h3>7. Enfoque</h3><span class="estado sin_datos"><span aria-hidden="true">?</span>Sin datos</span></div><p>Fase opcional no realizada: requiere instalar sentence-transformers y scikit-learn.</p></div></section><section><h2>Lo que no se pudo comprobar</h2><p class="secundario">Estos puntos no se dan por buenos: faltó un acceso o un dato. Con el acceso indicado se pueden revisar.</p><table class="corta"><thead><tr><th>Qué</th><th>Por qué</th><th>Qué haría falta</th></tr></thead><tbody><tr><td>Configuración de IA generativa en Search Console</td><td>La API no expone ese ajuste</td><td>Que el dueño lo revise en Search Console → Configuración</td></tr></tbody></table></section><section class="salto"><h2>Anexo</h2><p class="secundario">Detalles no prioritarios: no impiden que las páginas importantes sean encontradas, leídas o entendidas.</p><h3>Avisos de Lighthouse no prioritarios</h3><p>12 imágenes sin texto alternativo en el blog; no afectan a las money pages.</p></section><footer class="pie">Informe generado el 2026-12-17. Los datos de terceros (DataForSEO, Search Console, Bing, respuestas de IA) reflejan el momento de la auditoría. Las respuestas de IA varían entre corridas: se miden frecuencias, no posiciones fijas.</footer></main></body></html>
