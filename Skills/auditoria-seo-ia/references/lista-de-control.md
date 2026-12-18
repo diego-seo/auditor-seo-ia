@@ -22,6 +22,7 @@ Recórrela **al cerrar cada fase** y otra vez antes de generar el informe. Cada 
 - [ ] robots.txt: cada bot de IA (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User), CCBot, comentarios que no hacen nada.
 - [ ] Prueba por user-agent de todos esos bots (y decir que es por user-agent, no por IP).
 - [ ] Cloudflare / AI Crawl Control (o "no usa Cloudflare").
+- [ ] HTML inicial frente a renderizado en todas las money pages (`scripts/comparar_render.py`): noindex, canonical, title, H1, enlaces y datos estructurados en el HTML del servidor.
 - [ ] JavaScript: página sin JS frente a con JS, **con captura** para el cliente.
 - [ ] Bing: sitio verificado, sitemap enviado, IndexNow, informe AI Performance.
 - [ ] Logs: bots de búsqueda de IA en las money pages, qué reciben, IP verificadas (o `sin_datos`).

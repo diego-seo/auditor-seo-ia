@@ -41,11 +41,44 @@ El `robots.txt` es una petición amable; **el firewall decide quién entra**. De
 - El agente **no** tiene acceso al panel de Cloudflare. Si el sitio lo usa, entrega al dueño o al desarrollador este checklist: abrir **AI Crawl Control** en Cloudflare, revisar qué bots se bloquean de verdad y confirmar que los de búsqueda y usuario (y, si el negocio lo decide, los de entrenamiento) están permitidos. Es una opción que puede quedar activada sin que nadie del equipo lo sepa.
 - Señal indirecta: si Decodo o DataForSEO reciben 403 o páginas de desafío y en los logs no aparecen bots de IA, el firewall es sospechoso.
 
-## 2.4 JavaScript
+## 2.4 JavaScript: HTML inicial frente a página renderizada
 
-La mayoría de los rastreadores de IA **no ejecuta JavaScript** (Gemini es la excepción porque usa la infraestructura de Google). Si precios o funcionalidades solo aparecen con JavaScript, Google probablemente los ve y casi ningún otro bot.
+Google indexa en **dos pasos**: primero lee el HTML que entrega el servidor y después, cuando tiene recursos, renderiza la página con JavaScript. Ese segundo paso puede tardar y no siempre se completa. Por eso **lo importante tiene que estar ya en el HTML inicial**. Que la página "se vea bien" en el navegador no basta.
 
-Comprobación con **Decodo** sobre la página de precios y la de funcionalidades:
+La mayoría de los rastreadores de IA **no ejecuta JavaScript**. Gemini es la excepción porque usa la infraestructura de Google. Si precios o funcionalidades solo aparecen con JavaScript, Google probablemente los ve tarde y casi ningún otro bot los ve.
+
+### A. Señales de Google en el HTML inicial (todas las money pages)
+
+```powershell
+py scripts/comparar_render.py --urls "Proyectos/<dominio>/datos/render/urls.txt" --salida "Proyectos/<dominio>/datos/render"
+```
+
+`urls.txt` lleva una URL por línea: las money pages y la home. Para cada URL, el script:
+
+1. Pide el **HTML inicial** como Googlebot para móviles. También lo pide como un navegador normal, para detectar si el servidor responde distinto a Google.
+2. **Renderiza** la página con Chrome sin interfaz y el mismo user agent. Usa el Chrome instalado y no toca el que esté abierto.
+3. Compara las dos versiones y guarda `render-AAAAMMDD.json` y `render-resumen-AAAAMMDD.md`.
+
+Si no hay Chrome, guarda el HTML renderizado desde Chrome DevTools y pásalo con `--html-renderizado`.
+
+Qué marca y con qué color:
+
+| Situación | Color | Por qué |
+|---|---|---|
+| `noindex` en el HTML inicial, aunque JavaScript lo quite | Rojo | Google puede no llegar a renderizar y deja la página fuera |
+| JavaScript añade `noindex` | Rojo | Google lo aplica al renderizar |
+| JavaScript cambia el canonical, o hay varios | Rojo | Señales contradictorias: Google elige por su cuenta |
+| Menos del 50 % del texto está en el HTML inicial | Rojo | La IA no ve el resto y Google lo ve tarde |
+| Title, meta description, H1 o canonical que solo existen con JavaScript | Ámbar | Deben ir en el HTML del servidor |
+| Enlaces internos que solo aparecen con JavaScript, o `<a>` sin `href` | Ámbar | Google descubre peor las páginas enlazadas |
+| Datos estructurados que solo aparecen con JavaScript | Ámbar | Google los lee al renderizar; los bots de IA no |
+| El servidor responde distinto a Googlebot y a un navegador | Ámbar o rojo | Puede ser renderizado dinámico, un firewall o *cloaking* |
+
+**La prueba de Google (para confirmar un hallazgo rojo):** en Search Console, Inspección de URL → *Probar URL publicada* → *Ver página probada* → pestaña **HTML**. Es el HTML renderizado tal como lo ve Googlebot. La pestaña *Más información* lista los recursos que no pudo cargar. Si un archivo JS o CSS está bloqueado en `robots.txt`, Google no puede renderizar bien. La API de inspección no devuelve ese HTML: si hace falta, pide al usuario una captura.
+
+### B. Contenido visible para la IA (páginas de precios y funcionalidades)
+
+Comprobación con **Decodo**:
 
 1. `scrape_as_markdown` **sin renderizar** → lo que ve un bot de IA.
 2. `scrape_as_markdown` con renderizado (`headless: html`) → lo que ve un navegador.
@@ -84,5 +117,5 @@ Sin logs: "sin datos" en el informe y recomendación de pedirlos. Cómo pedirlos
 ## Resultado de la fase
 
 - Veredicto por bot: permitido o bloqueado (robots.txt, firewall, logs).
-- Veredicto por money page: indexada, snippet permitido, contenido visible sin JavaScript.
+- Veredicto por money page: indexada, snippet permitido, señales de Google en el HTML inicial (`comparar_render.py`), contenido visible sin JavaScript.
 - **Si todo pasa, el sitio está limpio. Si algún bot de búsqueda con IA está bloqueado o una money page no es accesible, es la primera línea del plan.**

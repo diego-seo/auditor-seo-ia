@@ -6,7 +6,7 @@ Esta guía explica cómo pedirle al agente una auditoría completa, qué te va a
 > 1. Abre Claude Code en la carpeta del agente y comprueba con `/mcp` que están conectados **DataForSEO**, **Decodo**, **Chrome DevTools** y **Composio** (con Search Console, Analytics 4 y Bing).
 > 2. Escribe: *"Haz una auditoría de https://www.ejemplo.com"*.
 > 3. Responde a las preguntas de arranque (mercado, marca, competidores, accesos y presupuesto) y aprueba cada tanda de gasto cuando te la pida.
-> 4. Al final, haz tú las 4 comprobaciones de interfaz (sección 6) y revisa el PDF con la lista de la sección 7.
+> 4. Al final, haz tú las comprobaciones de interfaz (sección 6) y revisa el PDF con la lista de la sección 7.
 > 5. El informe queda en `Proyectos/<dominio>/informe/` (HTML y PDF).
 
 ---
@@ -100,7 +100,7 @@ El agente recorre 9 fases en orden. Para que una IA recomiende una página tiene
 |---|---|---|
 | **0. Arranque** | Rastrea el sitio y arma la ficha del cliente | Las preguntas de la sección 3 |
 | **1. Money pages** | Lista las búsquedas que traen dinero (producto, servicios, sectores, casos de uso, comparativas, precio, ubicación) y comprueba si hay una página para cada una | Aprobar el gasto en keywords (céntimos) |
-| **2. Acceso** | robots.txt, prueba de los bots de IA, página sin JavaScript, indexación en Search Console, Bing | Nada (salvo los logs, si los hay) |
+| **2. Acceso** | robots.txt, prueba de los bots de IA, HTML inicial frente a renderizado (lo que lee Google), página sin JavaScript, indexación en Search Console, Bing | Nada (salvo los logs, si los hay) |
 | **3. Salud** | Lighthouse, Core Web Vitals, enlaces rotos, redirecciones | Nada |
 | **4. Confianza** | Enlaces frente a competidores, huecos de enlaces, menciones de marca, schema | Aprobar el gasto en enlaces y menciones |
 | **5. Línea base** | Posiciones y CTR en Search Console, canibalización, AI Overview y Modo IA de Google, y las preguntas a ChatGPT, Claude y Gemini | **Aprobar la tanda de IA** (la más cara) |
@@ -149,7 +149,7 @@ Search Console, Analytics 4, Bing, Decodo (dentro de su plan) y Chrome DevTools 
 
 ## 6. Lo que tienes que mirar tú
 
-Hay cuatro comprobaciones que las API no permiten hacer. El informe las deja en "Lo que no se pudo comprobar". Si tienes acceso, son 5 minutos y conviene hacerlas antes de entregar:
+Hay cinco comprobaciones que las API no permiten hacer. El informe las deja en "Lo que no se pudo comprobar". Si tienes acceso, son 5 minutos y conviene hacerlas antes de entregar:
 
 | Dónde | Qué mirar | Qué debe decir |
 |---|---|---|
@@ -157,6 +157,7 @@ Hay cuatro comprobaciones que las API no permiten hacer. El informe las deja en 
 | Search Console → **Configuración → IA generativa en la Búsqueda** | Si el sitio se incluye en AI Overviews y Modo IA | «Incluir» (salvo que haya un motivo de peso) |
 | Bing Webmaster → **Sitemaps** e **IndexNow** | Sitemap enviado y IndexNow activo | Sitemap sin errores; IndexNow activado |
 | Bing Webmaster → **AI Performance** | Qué páginas cita Copilot | Anota las páginas citadas: es el único dato oficial de citas en IA |
+| Search Console → **Inspección de URL → Probar URL publicada → Ver página probada → HTML** (solo si el agente marcó en rojo el HTML inicial frente al renderizado) | El HTML que Google obtiene al renderizar y los recursos que no pudo cargar | El contenido, el title, el canonical y los enlaces de la página están ahí, sin recursos bloqueados |
 
 Si encuentras algo, díselo al agente: lo añade como hallazgo y regenera el informe.
 

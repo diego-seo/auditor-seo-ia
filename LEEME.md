@@ -20,7 +20,7 @@ Solo audita: nunca modifica la web del cliente ni sus cuentas, y nunca envía co
 | `documentacion/` | Guías de instalación, primera auditoría y problemas frecuentes |
 | `CLAUDE.md` | Instrucciones del agente (no hace falta editarlo) |
 | `Skills/` | La metodología de auditoría y los análisis de apoyo |
-| `scripts/` | Scripts de Python: logs, visibilidad en IA e informe |
+| `scripts/` | Scripts de Python: logs, HTML inicial frente a renderizado, visibilidad en IA, Modo IA e informe |
 | `Paneles/` | Diseño del informe y un ejemplo con datos inventados |
 | `MCPs/` | Referencia rápida de los comandos de conexión (sin claves) |
 | `Memoria/` | Lo que el agente va aprendiendo de una auditoría a otra |

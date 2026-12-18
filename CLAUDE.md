@@ -28,7 +28,7 @@ La idea central que guía todo: **no hay visibilidad en IA sin SEO clásico.** L
 | **SerpApi** *(opcional, gratis)* (Composio, MCP o script) | Solo el **Modo IA de Google**: 7 preguntas sin marca + 1 de control, mencionada frente a citada. Si está conectado, el Modo IA va por aquí y no por DataForSEO | `documentacion/08-serpapi.md` |
 | **Chrome DevTools** (MCP) | Lighthouse (SEO, accesibilidad, buenas prácticas), Core Web Vitals, página renderizada, peticiones, consola | `documentacion/05-chrome-devtools.md` |
 | **Composio** (MCP), **o** los MCP directos que el usuario ya tenga | Search Console, Analytics 4, Bing Webmaster Tools; opcionales: Clarity, Drive, Sheets, Docs, Gmail (borradores) | `documentacion/01-composio.md` |
-| **Scripts de Python** (`scripts/`, se ejecutan con `py`) | `analizar_logs.py` (bots en los logs), `visibilidad_ia.py` (métricas de visibilidad en IA), `generar_informe.py` (informe HTML y PDF), `ai_mode_serpapi.py` (Modo IA de Google con SerpApi) | — |
+| **Scripts de Python** (`scripts/`, se ejecutan con `py`) | `analizar_logs.py` (bots en los logs), `visibilidad_ia.py` (métricas de visibilidad en IA), `generar_informe.py` (informe HTML y PDF), `ai_mode_serpapi.py` (Modo IA de Google con SerpApi), `comparar_render.py` (HTML inicial frente a renderizado, como lo ve Google) | — |
 
 ### Search Console, Analytics y Bing: Composio o MCP directo
 
@@ -53,7 +53,7 @@ La metodología completa está en el skill **`auditoria-seo-ia`** (`Skills/audit
 |---|---|---|
 | 0. Arranque | ¿Qué vende el cliente y quiénes son sus competidores? | `site-brief-builder` |
 | 1. Money pages | ¿Qué búsquedas traen ingresos y hay una página para cada una? | `keyword-fanout-map`, `ai-keyword-search-volume-analyzer` |
-| 2. Acceso | ¿Google y la IA pueden llegar a las páginas? | `scripts/analizar_logs.py` |
+| 2. Acceso | ¿Google y la IA pueden llegar a las páginas? | `scripts/analizar_logs.py`, `scripts/comparar_render.py` |
 | 3. Salud | ¿Lo que encuentran funciona? | — |
 | 4. Confianza | ¿El resto de internet responde por la marca? | `competitor-backlink-gap` |
 | 5. Línea base | ¿Dónde está hoy en Google y en la IA? | `gsc-opportunities`, `keyword-cannibalization-detector`, `google-ai-overview-keyword-finder` |
