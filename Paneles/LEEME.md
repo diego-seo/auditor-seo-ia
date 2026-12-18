@@ -18,6 +18,38 @@ py scripts/generar_informe.py --datos "Proyectos/<dominio>/informe/informe.json"
 - Crea `informe.html`: un solo archivo con todo dentro (estilos e imágenes), que se puede enviar o abrir sin internet.
 - Con `--pdf` crea también `informe.pdf` usando Google Chrome. Si Chrome no está, abre el HTML en el navegador y usa **Imprimir → Guardar como PDF**.
 
+## Tu marca en el informe (opcional)
+
+Por defecto el informe sale **neutro**, sin marca. Si quieres entregarlo con la tuya, crea la carpeta `Paneles/marca/` con tus logos y un `marca.json`:
+
+```json
+{
+  "nombre": "Tu marca",
+  "autor": "Tu nombre",
+  "logo_portada": "logo-claro.svg",
+  "logo_pie": "logo-oscuro.svg",
+  "simbolo_fondo": "simbolo.svg",
+  "portada_fondo": "#111111",
+  "portada_texto": "#ffffff",
+  "acento": "#2f80ed",
+  "contacto": ["tusitio.com", "linkedin.com/in/tu-perfil", "correo@tusitio.com"]
+}
+```
+
+| Campo | Qué es |
+|---|---|
+| `logo_portada` | Logo para la portada. Va sobre `portada_fondo`, así que suele ser la versión clara |
+| `logo_pie` | Logo para el bloque del autor al final, sobre fondo blanco |
+| `simbolo_fondo` | *(opcional)* Símbolo que se ve muy tenue en la esquina de la portada |
+| `portada_fondo`, `portada_texto`, `acento` | Colores de la portada. El acento se usa en el marco y la etiqueta |
+| `contacto` | Líneas de contacto: salen en la portada y al final |
+
+Solo cambian la **portada**, que en el PDF ocupa la primera hoja completa, y el **bloque del autor** al final. Los colores de estado (verde, ámbar, rojo) y los gráficos no cambian, para que el informe se lea igual con cualquier marca. No pongas datos bancarios ni de facturación: el informe lo reenvían a otras personas.
+
+- `--marca "otra/carpeta"` usa una marca guardada en otro sitio.
+- `--sin-marca` saca el informe neutro aunque tengas una marca configurada.
+- `Paneles/marca/` está en `.gitignore`: tu marca no se publica si subes tu copia a un repositorio.
+
 ## Orden del informe
 
 1. Portada

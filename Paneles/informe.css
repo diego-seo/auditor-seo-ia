@@ -131,3 +131,34 @@ caption { text-align: left; font-weight: 600; padding: 4px 0 6px; }
   a { color: var(--tinta); text-decoration: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Marca opcional (Paneles/marca/marca.json). Sin marca no se usa nada de esto.
+   Los colores de marca van solo en la portada y el bloque del autor: nunca en estados ni gráficos. */
+.portada-marca {
+  position: relative; overflow: hidden;
+  background: var(--marca-fondo); color: var(--marca-texto);
+  border-radius: var(--radio); padding: 44px 48px 36px; margin-bottom: 32px;
+  min-height: 520px; display: flex; flex-direction: column;
+  box-shadow: inset 0 0 0 2px var(--marca-acento);
+}
+.portada-marca .logo-portada { height: 44px; width: auto; }
+.portada-marca .simbolo-fondo { position: absolute; right: -90px; bottom: -110px; width: 440px; opacity: .06; pointer-events: none; }
+.portada-marca .marca-titulo { margin-top: auto; margin-bottom: auto; padding-top: 72px; position: relative; max-width: 620px; }
+.portada-marca .etiqueta { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--marca-acento); margin-bottom: 14px; }
+.portada-marca h1 { font-size: 36px; color: var(--marca-texto); margin-bottom: 28px; word-break: break-word; }
+.portada-marca dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.portada-marca dt { opacity: .65; }
+.portada-marca dd { margin: 0; font-weight: 600; }
+.portada-marca .marca-contacto { position: relative; margin-top: 48px; font-size: 12.5px; opacity: .8; }
+.autor-marca { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linea); color: var(--tinta); }
+.autor-marca .logo-pie { height: 30px; width: auto; }
+.autor-marca .autor-datos { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+
+@media print {
+  body.con-marca .portada-marca {
+    width: 210mm; height: 297mm; min-height: 0; margin: 0; border-radius: 0;
+    padding: 22mm 20mm 18mm; break-after: page;
+    box-shadow: inset 0 0 0 4mm var(--marca-fondo), inset 0 0 0 calc(4mm + 1.5px) var(--marca-acento);
+  }
+  body.con-marca .portada-marca h1 { font-size: 34px; }
+}

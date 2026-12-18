@@ -30,6 +30,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CSS = RAIZ / "Paneles" / "informe.css"
 FUENTES = RAIZ / "Paneles" / "fuentes"   # .ttf/.otf/.woff2 que se incrustan como "Fuente del informe"
+MARCA = RAIZ / "Paneles" / "marca"       # marca.json + logos; si no existe, el informe sale neutro
 PESOS = {"thin": 100, "extralight": 200, "light": 300, "regular": 400, "medium": 500,
          "semibold": 600, "bold": 700, "extrabold": 800, "black": 900}
 
@@ -134,6 +135,70 @@ def barra(valor: float | None) -> str:
 # --------------------------------------------------------------------------
 # Secciones
 # --------------------------------------------------------------------------
+def cargar_marca(carpeta: Path | None) -> dict | None:
+    """Lee <carpeta>/marca.json si existe. Sin marca, el informe sale neutro."""
+    if not carpeta:
+        return None
+    ruta = carpeta / "marca.json"
+    if not ruta.exists():
+        return None
+    marca = json.loads(ruta.read_text(encoding="utf-8"))
+    marca["_base"] = carpeta
+    return marca
+
+
+def logo_marca(marca: dict, clave: str, clase: str) -> str:
+    archivo = marca.get(clave)
+    if not archivo:
+        return ""
+    p = marca["_base"] / archivo
+    if not p.exists():
+        print(f"Aviso: no encuentro el logo {p}")
+        return ""
+    tipo = mimetypes.guess_type(p.name)[0] or "image/png"
+    datos = base64.b64encode(p.read_bytes()).decode("ascii")
+    return f'<img class="{clase}" src="data:{tipo};base64,{datos}" alt="{e(marca.get("nombre", ""))}">'
+
+
+def css_marca(marca: dict | None) -> str:
+    if not marca:
+        return ""
+    fondo = marca.get("portada_fondo", "#191919")
+    texto = marca.get("portada_texto", "#ffffff")
+    acento = marca.get("acento", texto)
+    # La portada con marca ocupa la primera hoja entera del PDF, sin márgenes.
+    return (f":root{{--marca-fondo:{fondo};--marca-texto:{texto};--marca-acento:{acento};}}"
+            "@page :first{margin:0;}")
+
+
+def seccion_portada_marca(meta: dict, marca: dict) -> str:
+    filas = [
+        ("Sitio", meta.get("dominio")),
+        ("Cliente", meta.get("cliente")),
+        ("Mercado", meta.get("mercado")),
+        ("Fecha", meta.get("fecha")),
+        ("Elaborado por", meta.get("auditor") or marca.get("autor") or marca.get("nombre")),
+    ]
+    dl = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in filas if v)
+    contacto = " · ".join(e(c) for c in marca.get("contacto", []))
+    return (f'<header class="portada-marca">'
+            f'{logo_marca(marca, "simbolo_fondo", "simbolo-fondo")}'
+            f'<div class="marca-arriba">{logo_marca(marca, "logo_portada", "logo-portada")}</div>'
+            f'<div class="marca-titulo"><div class="etiqueta">Auditoría SEO y de visibilidad en IA</div>'
+            f'<h1>{e(meta.get("titulo") or meta.get("dominio") or "Informe de auditoría")}</h1>'
+            f'<dl>{dl}</dl></div>'
+            f'<div class="marca-contacto">{contacto}</div></header>')
+
+
+def bloque_autor(marca: dict | None) -> str:
+    if not marca:
+        return ""
+    contacto = "".join(f"<span>{e(c)}</span>" for c in marca.get("contacto", []))
+    return (f'<div class="autor-marca">{logo_marca(marca, "logo_pie", "logo-pie")}'
+            f'<div class="autor-datos"><strong>{e(marca.get("autor") or marca.get("nombre", ""))}</strong>'
+            f'{contacto}</div></div>')
+
+
 def seccion_portada(meta: dict) -> str:
     filas = [
         ("Sitio", meta.get("dominio")),
@@ -316,11 +381,11 @@ def seccion_anexo(anexo: list) -> str:
     return "".join(partes)
 
 
-def construir_html(datos: dict, base: Path) -> str:
+def construir_html(datos: dict, base: Path, marca: dict | None = None) -> str:
     meta = datos.get("meta", {})
     css = CSS.read_text(encoding="utf-8") if CSS.exists() else ""
     cuerpo = "".join([
-        seccion_portada(meta),
+        seccion_portada_marca(meta, marca) if marca else seccion_portada(meta),
         seccion_resumen(datos.get("resumen", {})),
         seccion_plan(datos.get("plan", [])),
         seccion_visibilidad(datos.get("visibilidad_ia", {})),
@@ -330,12 +395,14 @@ def construir_html(datos: dict, base: Path) -> str:
     ])
     pie = (f'<footer class="pie">Informe generado el {e(meta.get("fecha") or date.today().isoformat())}. '
            'Los datos de terceros (DataForSEO, Search Console, Bing, respuestas de IA) reflejan el momento de la '
-           'auditoría. Las respuestas de IA varían entre corridas: se miden frecuencias, no posiciones fijas.</footer>')
+           'auditoría. Las respuestas de IA varían entre corridas: se miden frecuencias, no posiciones fijas.'
+           f'{bloque_autor(marca)}</footer>')
     titulo = f"Auditoría SEO e IA — {meta.get('dominio', '')}"
+    clase = ' class="con-marca"' if marca else ""
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f"<title>{e(titulo)}</title><style>{css_fuentes()}{css}</style></head>"
-            f'<body><main class="documento">{cuerpo}{pie}</main></body></html>')
+            f"<title>{e(titulo)}</title><style>{css_fuentes()}{css}{css_marca(marca)}</style></head>"
+            f'<body{clase}><main class="documento">{cuerpo}{pie}</main></body></html>')
 
 
 # --------------------------------------------------------------------------
@@ -390,14 +457,19 @@ def main() -> None:
     ap.add_argument("--salida", required=True, help="Carpeta de salida")
     ap.add_argument("--nombre", default="informe", help="Nombre base de los archivos (sin extensión)")
     ap.add_argument("--pdf", action="store_true", help="Generar también el PDF con Chrome")
+    ap.add_argument("--marca", help="Carpeta con marca.json y logos (por defecto Paneles/marca, si existe)")
+    ap.add_argument("--sin-marca", action="store_true", help="Informe neutro aunque haya marca configurada")
     args = ap.parse_args()
 
     ruta_datos = Path(args.datos)
     datos = json.loads(ruta_datos.read_text(encoding="utf-8"))
     salida = Path(args.salida)
     salida.mkdir(parents=True, exist_ok=True)
+    marca = None if args.sin_marca else cargar_marca(Path(args.marca) if args.marca else MARCA)
+    if marca:
+        print(f"Marca: {marca.get('nombre', '(sin nombre)')}")
     html_path = salida / f"{args.nombre}.html"
-    html_path.write_text(construir_html(datos, ruta_datos.parent), encoding="utf-8")
+    html_path.write_text(construir_html(datos, ruta_datos.parent, marca), encoding="utf-8")
     print(f"HTML: {html_path}")
     if args.pdf:
         pdf_path = salida / f"{args.nombre}.pdf"

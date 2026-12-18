@@ -17,6 +17,9 @@ Proyectos/*
 Memoria/*
 !Memoria/LEEME.md
 
+# Marca personal del informe: cada uno pone la suya y no se publica
+Paneles/marca/
+
 # Python y sistema
 __pycache__/
 *.pyc

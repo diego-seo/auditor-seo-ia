@@ -112,7 +112,7 @@ No guardes en `Memoria/` datos de clientes (eso va en su carpeta de proyecto) ni
 
 ## Informes
 
-- Formato **HTML**, exportable a **PDF**. Diseño neutro, sin marcas.
+- Formato **HTML**, exportable a **PDF**. Diseño neutro por defecto. Si existe `Paneles/marca/marca.json`, la portada y el bloque del autor llevan esa marca (ver `Paneles/LEEME.md`); el resto del informe no cambia.
 - Colores convencionales: **verde** = mejora o correcto, **rojo** = empeora o bloqueante, ámbar = atención.
 - El informe empieza por el **plan priorizado** (fase 8) y después el detalle por fase.
 - Cada hallazgo dice: qué pasa, en qué páginas, por qué importa, qué hacer y con qué evidencia (dato, captura o fuente).
